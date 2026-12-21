@@ -1,21 +1,22 @@
 <div class="row justify-content-center py-5">
   <div class="col-md-6">
-    <div class="card p-4">
+    <div class="card p-4 shadow-sm">
       <h3 class="fw-bold text-center mb-4">Create Account</h3>
-      <form>
+      <div id="register-error" class="alert alert-danger d-none" role="alert"></div>
+      <form id="register-form">
         <div class="mb-3">
-          <label class="form-label">Full Name</label>
-          <input type="text" class="form-control" placeholder="John Doe" required>
+          <label class="form-label" for="register-name">Full Name</label>
+          <input id="register-name" type="text" class="form-control" placeholder="John Doe" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Email address</label>
-          <input type="email" class="form-control" placeholder="name@example.com" required>
+          <label class="form-label" for="register-email">Email address</label>
+          <input id="register-email" type="email" class="form-control" placeholder="name@example.com" required>
         </div>
         <div class="mb-3">
-          <label class="form-label">Password</label>
-          <input type="password" class="form-control" required>
+          <label class="form-label" for="register-password">Password</label>
+          <input id="register-password" type="password" class="form-control" minlength="6" required>
         </div>
-        <button type="button" class="btn btn-success w-100">Register</button>
+        <button type="submit" class="btn btn-success w-100">Register</button>
       </form>
       <div class="text-center mt-3">
         <small class="text-muted">Already registered? <a href="#login">Login here</a></small>

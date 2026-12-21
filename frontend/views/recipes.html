@@ -1,64 +1,114 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
     <h2 class="fw-bold mb-1">My Recipes</h2>
-    <p class="text-muted mb-0">Manage your custom recipes and ingredients.</p>
+    <p class="text-muted mb-0">Browse, search, manage recipes, and read or submit reviews.</p>
   </div>
-  <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addRecipeModal">
+  <button id="btn-open-create-recipe" class="btn btn-success d-none" data-bs-toggle="modal" data-bs-target="#recipeModal" onclick="$('#recipe-form')[0].reset(); $('#recipe-id').val(''); $('#recipeModalTitle').text('Add Recipe');">
     <i class="fa-solid fa-plus me-1"></i> Add Recipe
   </button>
 </div>
 
 <!-- Search & Filter Bar -->
-<div class="row g-3 mb-4">
-  <div class="col-md-8">
-    <input type="text" class="form-control" placeholder="Search recipes by title or ingredient...">
+<form id="recipe-search-form" class="row g-3 mb-4">
+  <div class="col-md-6">
+    <input id="recipe-search-input" type="text" class="form-control" placeholder="Search recipes by title...">
   </div>
   <div class="col-md-4">
-    <select class="form-select">
+    <select id="recipe-category-filter" class="form-select">
       <option value="">All Categories</option>
-      <option value="breakfast">Breakfast</option>
-      <option value="lunch">Lunch</option>
-      <option value="dinner">Dinner</option>
     </select>
+  </div>
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-outline-success w-100"><i class="fa-solid fa-magnifying-glass me-1"></i> Search</button>
+  </div>
+</form>
+
+<!-- Dynamic Recipe Cards -->
+<div id="recipes-list" class="row g-4"></div>
+
+<!-- Add / Edit Recipe Modal -->
+<div class="modal fade" id="recipeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="recipe-form">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="recipeModalTitle">Add Recipe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="recipe-id">
+          <div class="mb-3">
+            <label class="form-label" for="recipe-title">Title</label>
+            <input id="recipe-title" type="text" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="recipe-category-id">Category</label>
+            <select id="recipe-category-id" class="form-select" required></select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="recipe-description">Description</label>
+            <textarea id="recipe-description" class="form-control" rows="3"></textarea>
+          </div>
+          <div class="row g-2">
+            <div class="col-4">
+              <label class="form-label" for="recipe-prep-time">Prep (min)</label>
+              <input id="recipe-prep-time" type="number" min="0" class="form-control" value="10">
+            </div>
+            <div class="col-4">
+              <label class="form-label" for="recipe-cook-time">Cook (min)</label>
+              <input id="recipe-cook-time" type="number" min="0" class="form-control" value="20">
+            </div>
+            <div class="col-4">
+              <label class="form-label" for="recipe-calories">Calories</label>
+              <input id="recipe-calories" type="number" min="0" class="form-control" value="400">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success">Save Recipe</button>
+        </div>
+      </form>
+    </div>
   </div>
 </div>
 
-<!-- Static Cards Listing (Mock Data for SPA) -->
-<div class="row g-4">
-  <div class="col-md-4">
-    <div class="card h-100">
-      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500" class="card-img-top" alt="Salad">
-      <div class="card-body">
-        <span class="badge bg-success mb-2">Lunch</span>
-        <h5 class="card-title fw-bold">Avocado Caesar Salad</h5>
-        <p class="card-text text-muted small">Fresh romaine, ripe avocado, parmesan, and light Caesar dressing.</p>
-        <div class="d-flex justify-content-between align-items-center mt-3">
-          <small class="text-muted"><i class="fa-regular fa-clock me-1"></i> 15 mins</small>
-          <span class="fw-bold text-success">420 kcal</span>
+<!-- Reviews Modal -->
+<div class="modal fade" id="reviewsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="reviewsModalTitle">Reviews</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <strong>Average Rating:</strong>
+          <span id="reviews-avg-rating" class="badge bg-warning text-dark">N/A</span>
         </div>
-      </div>
-      <div class="card-footer bg-white border-top-0 d-flex justify-content-end gap-2">
-        <button class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></button>
-        <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="col-md-4">
-    <div class="card h-100">
-      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500" class="card-img-top" alt="Pancakes">
-      <div class="card-body">
-        <span class="badge bg-warning text-dark mb-2">Breakfast</span>
-        <h5 class="card-title fw-bold">Protein Oat Pancakes</h5>
-        <p class="card-text text-muted small">Fluffy oat pancakes infused with vanilla whey protein and berries.</p>
-        <div class="d-flex justify-content-between align-items-center mt-3">
-          <small class="text-muted"><i class="fa-regular fa-clock me-1"></i> 20 mins</small>
-          <span class="fw-bold text-success">380 kcal</span>
-        </div>
-      </div>
-      <div class="card-footer bg-white border-top-0 d-flex justify-content-end gap-2">
-        <button class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-pen"></i></button>
-        <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash"></i></button>
+        <div id="reviews-list" class="mb-4"></div>
+        <hr>
+        <h6 class="fw-bold mb-2">Add a Review</h6>
+        <form id="review-form">
+          <input type="hidden" id="review-recipe-id">
+          <div class="row g-2 mb-2">
+            <div class="col-md-3">
+              <select id="review-rating" class="form-select" required>
+                <option value="5">5 ★</option>
+                <option value="4">4 ★</option>
+                <option value="3">3 ★</option>
+                <option value="2">2 ★</option>
+                <option value="1">1 ★</option>
+              </select>
+            </div>
+            <div class="col-md-7">
+              <input id="review-comment" type="text" class="form-control" placeholder="Write a short comment...">
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-success w-100">Post</button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
   </div>
