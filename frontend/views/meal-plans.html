@@ -1,39 +1,53 @@
 <h2 class="fw-bold mb-1">Weekly Meal Prep Planner</h2>
-<p class="text-muted mb-4">Organize your breakfast, lunch, and dinner for the week ahead.</p>
+<p class="text-muted mb-4">Schedule recipes onto specific dates and meal times.</p>
 
+<!-- Schedule New Meal Form -->
+<div class="card p-3 mb-4 shadow-sm">
+  <form id="meal-plan-form" class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label" for="mp-recipe-id">Recipe</label>
+      <select id="mp-recipe-id" class="form-select" required></select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="mp-date">Date</label>
+      <input id="mp-date" type="date" class="form-control" required>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="mp-meal-type">Meal Type</label>
+      <select id="mp-meal-type" class="form-select" required>
+        <option value="breakfast">Breakfast</option>
+        <option value="lunch">Lunch</option>
+        <option value="dinner">Dinner</option>
+        <option value="snack">Snack</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-success w-100"><i class="fa-solid fa-plus me-1"></i> Add</button>
+    </div>
+  </form>
+</div>
+
+<!-- Filter by Date -->
+<div class="row mb-3">
+  <div class="col-md-4">
+    <label class="form-label small text-muted" for="mp-filter-date">Filter by Date (optional)</label>
+    <input id="mp-filter-date" type="date" class="form-control">
+  </div>
+</div>
+
+<!-- Dynamic Meal Plans Table -->
 <div class="table-responsive bg-white rounded shadow-sm p-3">
-  <table class="table table-bordered align-middle text-center">
+  <table class="table table-bordered align-middle text-center mb-0">
     <thead class="table-dark">
       <tr>
-        <th>Day</th>
-        <th>Breakfast</th>
-        <th>Lunch</th>
-        <th>Dinner</th>
+        <th>Date</th>
+        <th>Meal Type</th>
+        <th>Recipe</th>
         <th>Action</th>
       </tr>
     </thead>
-    <tbody>
-      <tr>
-        <td class="fw-bold">Monday</td>
-        <td>Oatmeal & Berry Smoothie</td>
-        <td>Chicken & Rice Bowl</td>
-        <td>Baked Salmon & Veggies</td>
-        <td><button class="btn btn-sm btn-outline-success">Edit</button></td>
-      </tr>
-      <tr>
-        <td class="fw-bold">Tuesday</td>
-        <td>Greek Yogurt Parfait</td>
-        <td>Turkey & Avocado Wrap</td>
-        <td>Beef Stir Fry</td>
-        <td><button class="btn btn-sm btn-outline-success">Edit</button></td>
-      </tr>
-      <tr>
-        <td class="fw-bold">Wednesday</td>
-        <td>Protein Pancakes</td>
-        <td>Quinoa Salad</td>
-        <td>Grilled Veggie Pasta</td>
-        <td><button class="btn btn-sm btn-outline-success">Edit</button></td>
-      </tr>
+    <tbody id="meal-plans-table-body">
+      <tr><td colspan="4" class="text-center text-muted">Loading...</td></tr>
     </tbody>
   </table>
 </div>

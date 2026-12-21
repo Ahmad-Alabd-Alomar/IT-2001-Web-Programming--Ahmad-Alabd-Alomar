@@ -17,7 +17,7 @@ class AuthMiddleware
 
         if (!$authHeader || !preg_match('/^Bearer\s+(\S+)$/i', $authHeader, $matches)) {
             Logger::error("{$method} {$url} 401 user=guest role=none Missing or malformed Authorization header");
-            Flight::json(['error' => 'Unauthorized: missing or invalid token.'], 401);
+            Flight::jsonHalt(['error' => 'Unauthorized: missing or invalid token.'], 401);
             return false;
         }
 
@@ -29,11 +29,11 @@ class AuthMiddleware
             return true;
         } catch (ExpiredException $e) {
             Logger::error("{$method} {$url} 401 user=guest role=none Expired JWT token");
-            Flight::json(['error' => 'Unauthorized: token has expired.'], 401);
+            Flight::jsonHalt(['error' => 'Unauthorized: token has expired.'], 401);
             return false;
         } catch (\Throwable $e) {
             Logger::error("{$method} {$url} 401 user=guest role=none Invalid JWT token");
-            Flight::json(['error' => 'Unauthorized: invalid token.'], 401);
+            Flight::jsonHalt(['error' => 'Unauthorized: invalid token.'], 401);
             return false;
         }
     }
